@@ -1,4 +1,4 @@
-Welcome to the bonex-middleware wiki!
+# Welcome to the bonex-middleware wiki!
 
 Here you will find latest description and documentation for Bonex Middleware.
 
@@ -41,12 +41,18 @@ The XSignature should be validated against the Payload and XPubKey. If the signa
 bonex-middleware-url/transaction, "POST"
 payload is a json in format
 
+```
 {
     "pubkey": "",
     "asset_code": "",
     "secret": "",
     "amount": ""
 }
+```
+
+pubkey is the public key of asset issuer
+
+secret should be random string with at least 10 characters
 
 Returns 200, ok
 
@@ -55,11 +61,17 @@ Returns 200, ok
 bonex-middleware-url/redeem, "POST"
 payload is a json in format
 
+```
 {
     "issuer_pubkey": "",
     "asset_code": "",
     "secret": "",
     "dest_pubkey": ""
 }
+```
+
+dest_pubkey is the public key of customer who redeems the transaction
+
+All other fields should be stated in QR Code
 
 Returns 200, ok
